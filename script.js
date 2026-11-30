@@ -25,9 +25,9 @@ function getCoef(year) {
 // ============================================================
 // HỖ TRỢ THEO ĐỐI TƯỢNG
 // ============================================================
-const SUPPORT = { normal: 66000, ethnic: 99000, nearpoor: 132000, poor: 220000 };
+const SUPPORT = { normal: 66000, ethnic: 99000, nearpoor: 132000, poor: 165000 };
 //=============================== từ 01/2027
-//const SUPPORT = { normal: 88000, ethnic: 132000, nearpoor: 176000, poor: 165000 };
+//const SUPPORT = { normal: 88000, ethnic: 132000, nearpoor: 176000, poor: 220000};
 const SUBJECT_NAME = { normal: 'Bình thường', ethnic: 'Dân tộc thiểu số', nearpoor: 'Cận nghèo', poor: 'Nghèo' };
 
 // ============================================================
