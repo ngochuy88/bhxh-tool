@@ -636,6 +636,16 @@
 }
     </style>
 </head>
+    <script>
+  const input = document.getElementById("salary");
+  const msg = document.getElementById("msg");
+
+  input.addEventListener("blur", () => {
+    const r = validateSalary(input.value);
+    msg.textContent = r.message;
+    msg.style.color = r.valid ? "green" : "red";
+  });
+</script>
 <body>
 
     <!-- ===== OVERLAY ĐĂNG KÝ KÊNH ===== -->
