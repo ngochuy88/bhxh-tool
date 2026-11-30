@@ -41,56 +41,6 @@ document.querySelectorAll('.tab').forEach(btn => {
         document.getElementById(this.dataset.tab).classList.add('active');
     });
 });
-// ==================================
-// Check mức đóng 2tr> 20 thang luong cs
-//==================================
-const MIN_SALARY = 2000000;
-const MAX_SALARY = 50600000;
-const STEP = 50000;
-/**
- * Kiểm tra mức lương nhập vào ô text.
- * Hợp lệ: 2.000.000, 2.050.000, ..., 50.600.000 (bước nhảy 50.000)
- * @param {string} input - chuỗi người dùng nhập, ví dụ "2.050.000"
- * @returns {{valid: boolean, value: number|null, message: string}}
- */
-  function validateSalary(input) {
-  const text = String(input ?? "").trim();
-
-  if (text === "") {
-    return { valid: false, value: null, message: "Vui lòng nhập mức lương." };
-  }
-
-  // Chỉ chấp nhận số thuần (2000000) hoặc số có dấu chấm ngăn cách hàng nghìn (2.000.000).
-  // Chuỗi như "2.000.0001", "3.052.000đ", "2,000,000" sẽ bị loại ở bước này.
-  const formatOk = /^\d+$/.test(text) || /^\d{1,3}(\.\d{3})+$/.test(text);
-  if (!formatOk) {
-    return {
-      valid: false,
-      value: null,
-      message: "Sai định dạng. Chỉ nhập số, ví dụ 2.050.000 (không có chữ hoặc ký tự khác).",
-    };
-  }
-
-  const value = Number(text.replace(/\./g, ""));
-
-  if (value < MIN_SALARY || value > MAX_SALARY) {
-    return {
-      valid: false,
-      value,
-      message: "Mức lương phải từ 2.000.000 đến 50.600.000.",
-    };
-  }
-
-  if ((value - MIN_SALARY) % STEP !== 0) {
-    return {
-      valid: false,
-      value,
-      message: "Mức lương phải tăng theo bước 50.000 (ví dụ 2.000.000, 2.050.000, 2.100.000...).",
-    };
-  }
-
-  return { valid: true, value, message: "Hợp lệ." };
-}
 // ============================================================
 // TOGGLE DETAIL (TAB 1)
 // ============================================================
