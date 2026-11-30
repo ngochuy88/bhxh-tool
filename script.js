@@ -42,7 +42,7 @@ document.querySelectorAll('.tab').forEach(btn => {
     });
 });
 // ==================================
-// Check mức đóng
+// Check mức đóng 2tr> 20 thang luong cs
 //==================================
 const MIN_SALARY = 2000000;
 const MAX_SALARY = 50600000;
